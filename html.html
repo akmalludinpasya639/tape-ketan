@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Online Tape Ketan</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4fff1;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(45deg,#0f9d58,#34a853);
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+}
+
+header h1{
+    font-size:34px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:16px;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+/* PRODUK */
+.produk{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:18px;
+}
+
+.card h3{
+    color:#0f9d58;
+    margin-bottom:10px;
+}
+
+.harga{
+    color:#ff9800;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* FORM */
+.booking{
+    margin-top:40px;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.booking h2{
+    color:#0f9d58;
+    margin-bottom:20px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+.total{
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:10px;
+    font-size:22px;
+    font-weight:bold;
+    color:#0f9d58;
+    margin-bottom:15px;
+}
+
+.btn-group{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+button{
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.btn-wa{
+    background:#25d366;
+}
+
+.btn-print{
+    background:#ff9800;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    background:#0f9d58;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Toko Online Tape Ketan</h1>
+    <p>Pesan Tape Ketan Enak, Fresh & Siap Antar</p>
+</header>
+
+<div class="container">
+
+<!-- PRODUK -->
+<div class="produk">
+
+<div class="card">
+<img src="gambar1.jpg" alt="Tape Daun">
+<div class="card-content">
+<h3>Tape Ketan Daun</h3>
+<p class="harga">Rp1.500 / pcs</p>
+</div>
+</div>
+
+<div class="card">
+<img src="gambar2.jpg" alt="Tape Box">
+<div class="card-content">
+<h3>Tape Ketan Box</h3>
+<p class="harga">Rp15.000 / box</p>
+</div>
+</div>
+
+</div>
+
+<!-- FORM -->
+<div class="booking">
+<h2>Booking Pesanan</h2>
+
+<input type="text" id="nama" placeholder="Nama Lengkap">
+
+<select id="menu" onchange="hitungTotal()">
+<option value="">Pilih Produk</option>
+<option value="1500">Tape Ketan Daun</option>
+<option value="15000">Tape Ketan Box</option>
+</select>
+
+<input type="number" id="jumlah" placeholder="Jumlah Pesanan" onkeyup="hitungTotal()">
+
+<textarea id="alamat" placeholder="Alamat Lengkap"></textarea>
+
+<div class="total" id="hasilTotal">Total: Rp0</div>
+
+<div class="btn-group">
+<button class="btn-wa" onclick="pesanWA()">Pesan Sekarang</button>
+<button class="btn-print" onclick="window.print()">Print Nota</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Tape Ketan Tradisional
+</footer>
+
+<script>
+function hitungTotal(){
+    let harga = parseInt(document.getElementById("menu").value) || 0;
+    let jumlah = parseInt(document.getElementById("jumlah").value) || 0;
+    let total = harga * jumlah;
+
+    document.getElementById("hasilTotal").innerHTML =
+    "Total: Rp" + total.toLocaleString("id-ID");
+}
+
+function pesanWA(){
+    let nama = document.getElementById("nama").value;
+    let menu = document.getElementById("menu");
+    let namaMenu = menu.options[menu.selectedIndex].text;
+    let jumlah = document.getElementById("jumlah").value;
+    let alamat = document.getElementById("alamat").value;
+    let total = document.getElementById("hasilTotal").innerText;
+
+    let pesan =
+`Halo Admin Tape Ketan,
+Saya ingin memesan:
+
+Nama: ${nama}
+Produk: ${namaMenu}
+Jumlah: ${jumlah}
+${total}
+Alamat: ${alamat}
+
+Terima kasih.`;
+
+    let url = "https://wa.me/6285182774731?text=" + encodeURIComponent(pesan);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
